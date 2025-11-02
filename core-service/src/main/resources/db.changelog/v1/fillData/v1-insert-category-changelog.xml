@@ -1,0 +1,27 @@
+<databaseChangeLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+    <changeSet id="v1-1" author="db.username">
+        <insert tableName="categories">
+            <column name="category_id_uuid" value="e6f211cb-3bb2-4ef6-b7d7-95d3f2e89ba7"/>
+            <column name="title" value="Electronics"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="category_id_uuid" value="0f2b1573-7630-4b60-ae27-42ab19e4d17e"/>
+            <column name="title" value="Home Appliances"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="category_id_uuid" value="b617a301-6264-4f67-9815-e0c387634207"/>
+            <column name="title" value="Books"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="category_id_uuid" value="d27b9af7-acde-48bb-85a7-c6075b25e110"/>
+            <column name="title" value="Clothing"/>
+        </insert>
+        <insert tableName="categories">
+            <column name="category_id_uuid" value="9a7b6bfa-058c-4c21-ae4b-6d8f4f76bb39"/>
+            <column name="title" value="Furniture"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

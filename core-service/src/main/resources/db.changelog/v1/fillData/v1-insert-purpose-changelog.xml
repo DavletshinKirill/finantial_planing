@@ -1,0 +1,31 @@
+<databaseChangeLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+    <changeSet id="v1-3" author="db.username">
+        <insert tableName="purposes">
+            <column name="purpose_id_uuid" value="22f544f6-1c83-4d83-b8c3-396c347d611c"/>
+            <column name="title" value="Save for Vacation"/>
+            <column name="current_amount" value="1500.00"/>
+            <column name="awaited_amount" value="5000.00"/>
+            <column name="time_to_achieve" value="2025-12-31T00:00:00.000000"/>
+            <column name="user_id" value="e0f5a5bb-2e84-4d67-8c8d-122bddc887c7"/> <!-- Example UUID from users_entity -->
+        </insert>
+        <insert tableName="purposes">
+            <column name="purpose_id_uuid" value="16d8e328-5c8e-41a6-a248-574cfe031fd2"/>
+            <column name="title" value="Home Renovation"/>
+            <column name="current_amount" value="2000.00"/>
+            <column name="awaited_amount" value="12000.00"/>
+            <column name="time_to_achieve" value="2026-06-30T00:00:00.000000"/>
+            <column name="user_id" value="a7c1145e-8c3a-4d6e-b712-697ec476d5be"/> <!-- Example UUID from users_entity -->
+        </insert>
+        <insert tableName="purposes">
+            <column name="purpose_id_uuid" value="f05c88e1-f4cd-48bf-bb8b-28aa67118fe8"/>
+            <column name="title" value="Education Fund"/>
+            <column name="current_amount" value="3000.00"/>
+            <column name="awaited_amount" value="10000.00"/>
+            <column name="time_to_achieve" value="2028-08-15T00:00:00.000000"/>
+            <column name="user_id" value="f1b67454-2cb0-49c9-b93b-d0f8c270c03a"/> <!-- Example UUID from users_entity -->
+        </insert>
+    </changeSet>
+</databaseChangeLog>

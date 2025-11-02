@@ -1,0 +1,34 @@
+<databaseChangeLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+    <changeSet id="v1-4" author="db.username">
+        <insert tableName="transactions">
+            <column name="transaction_id_uuid" value="2b59c77d-a0e7-4b08-aa7f-6498a3a903b0"/>
+            <column name="price" value="150.75"/>
+            <column name="transaction_date" value="2025-11-01T12:00:00.000000"/>
+            <column name="transaction_type" value="EXPENSE"/>
+            <column name="description" value="FOOD"/>
+            <column name="category_id" value="e6f211cb-3bb2-4ef6-b7d7-95d3f2e89ba7"/> <!-- Example category UUID -->
+            <column name="purpose_id" value="22f544f6-1c83-4d83-b8c3-396c347d611c"/> <!-- Example purpose UUID -->
+        </insert>
+        <insert tableName="transactions">
+            <column name="transaction_id_uuid" value="aa1afb44-24bf-466d-a27d-0db39e8c13be"/>
+            <column name="price" value="2000.00"/>
+            <column name="transaction_date" value="2025-11-02T10:30:00.000000"/>
+            <column name="transaction_type" value="INCOME"/>
+            <column name="description" value="Dept from Sergey"/>
+            <column name="category_id" value="0f2b1573-7630-4b60-ae27-42ab19e4d17e"/>
+            <column name="purpose_id" value="16d8e328-5c8e-41a6-a248-574cfe031fd2"/>
+        </insert>
+        <insert tableName="transactions">
+            <column name="transaction_id_uuid" value="c4a41482-5d7f-4383-b4a5-df91b68e9157"/>
+            <column name="price" value="50.00"/>
+            <column name="transaction_date" value="2025-11-03T15:00:00.000000"/>
+            <column name="transaction_type" value="EXPENSE"/>
+            <column name="description" value="Transport"/>
+            <column name="category_id" value="b617a301-6264-4f67-9815-e0c387634207"/>
+            <column name="purpose_id" value="f05c88e1-f4cd-48bf-bb8b-28aa67118fe8"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

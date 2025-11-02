@@ -1,0 +1,37 @@
+<databaseChangeLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+    <changeSet id="v1-2" author="db.username">
+        <insert tableName="users_entity">
+            <column name="user_entity_id_uuid" value="a7c1145e-8c3a-4d6e-b712-697ec476d5be"/>
+            <column name="first_name" value="John"/>
+            <column name="last_name" value="Doe"/>
+            <column name="balance" value="1000.00"/>
+        </insert>
+        <insert tableName="users_entity">
+            <column name="user_entity_id_uuid" value="e0f5a5bb-2e84-4d67-8c8d-122bddc887c7"/>
+            <column name="first_name" value="Jane"/>
+            <column name="last_name" value="Smith"/>
+            <column name="balance" value="2500.50"/>
+        </insert>
+        <insert tableName="users_entity">
+            <column name="user_entity_id_uuid" value="f1b67454-2cb0-49c9-b93b-d0f8c270c03a"/>
+            <column name="first_name" value="Alice"/>
+            <column name="last_name" value="Johnson"/>
+            <column name="balance" value="750.25"/>
+        </insert>
+        <insert tableName="users_entity">
+            <column name="user_entity_id_uuid" value="cc301b30-b4d8-44c4-b8c9-60e1e17f021c"/>
+            <column name="first_name" value="Bob"/>
+            <column name="last_name" value="Williams"/>
+            <column name="balance" value="1500.00"/>
+        </insert>
+        <insert tableName="users_entity">
+            <column name="user_entity_id_uuid" value="853aed35-b7dd-493e-b1c2-8337ff6c786c"/>
+            <column name="first_name" value="Eve"/>
+            <column name="last_name" value="Davis"/>
+            <column name="balance" value="300.75"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

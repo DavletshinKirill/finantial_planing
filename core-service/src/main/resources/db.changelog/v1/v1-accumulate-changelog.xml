@@ -1,0 +1,15 @@
+<databaseChangeLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <include file="v1-create-category-changelog.xml" relativeToChangelogFile="true"/>
+    <include file="v1-create-users-entity-changelog.xml" relativeToChangelogFile="true"/>
+    <include file="v1-create-purpose-changelog.xml" relativeToChangelogFile="true"/>
+    <include file="v1-create-transaction-changelog.xml" relativeToChangelogFile="true"/>
+
+    <include file="fillData/v1-insert-category-changelog.xml" relativeToChangelogFile="true"/>
+    <include file="fillData/v1-insert-user-entity-changelog.xml" relativeToChangelogFile="true"/>
+    <include file="fillData/v1-insert-purpose-changelog.xml" relativeToChangelogFile="true"/>
+    <include file="fillData/v1-insert-transaction-changelog.xml" relativeToChangelogFile="true"/>
+</databaseChangeLog>

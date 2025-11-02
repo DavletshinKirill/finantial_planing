@@ -1,0 +1,35 @@
+<databaseChangeLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+
+    <property name="db.username" value="${POSTGRES_USERNAME}"/>
+
+    <changeSet id="v1-1" author="db.username">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="purposes"/>
+            </not>
+        </preConditions>
+        <createTable tableName="purposes">
+            <column name="purpose_id_uuid" type="UUID">
+                <constraints primaryKey="true" nullable="false" primaryKeyName="pk_purpose"/>
+            </column>
+            <column name="title" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="current_amount" type="NUMERIC(38, 2)"/>
+            <column name="awaited_amount" type="NUMERIC(38, 2)"/>
+            <column name="time_to_achieve" type="TIMESTAMP(6)"/>
+            <column name="user_id" type="UUID"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="purposes"
+                baseColumnNames="user_id"
+                referencedTableName="users_entity"
+                referencedColumnNames="user_entity_id_uuid"
+                constraintName="fk_purpose_user" />
+    </changeSet>
+</databaseChangeLog>
