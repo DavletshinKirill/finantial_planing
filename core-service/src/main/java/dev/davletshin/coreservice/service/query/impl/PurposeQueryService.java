@@ -1,9 +1,9 @@
-package dev.davletshin.coreservice.service.impl;
+package dev.davletshin.coreservice.service.query.impl;
 
 import dev.davletshin.coreservice.domain.model.Purpose;
 import dev.davletshin.coreservice.repository.PurposeRepository;
-import dev.davletshin.coreservice.service.BaseService;
-import dev.davletshin.coreservice.service.GetListPageable;
+import dev.davletshin.coreservice.service.query.GetListPageable;
+import dev.davletshin.coreservice.service.query.BaseService;
 import dev.davletshin.coreservice.web.dto.PurposeDTO;
 import dev.davletshin.coreservice.web.mappers.PurposeMapper;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +20,7 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-public class PurposeService implements BaseService<PurposeDTO>, GetListPageable<PurposeDTO> {
+public class PurposeQueryService implements BaseService<PurposeDTO>, GetListPageable<PurposeDTO> {
 
     private final PurposeRepository purposeRepository;
     private final PurposeMapper purposeMapper;

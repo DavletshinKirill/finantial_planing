@@ -1,6 +1,9 @@
 package dev.davletshin.coreservice.web.controller;
 
-import dev.davletshin.coreservice.service.impl.PurposeService;
+import dev.davletshin.coreservice.domain.event.EventType;
+import dev.davletshin.coreservice.service.commands.PurposeCommandService;
+import dev.davletshin.coreservice.service.query.impl.PurposeQueryService;
+import dev.davletshin.coreservice.web.dto.CategoryDTO;
 import dev.davletshin.coreservice.web.dto.PurposeDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -16,7 +19,8 @@ import java.util.UUID;
 @Tag(name = "Purpose Controller", description = "Purpose API")
 public class PurposeController {
 
-    private final PurposeService purposeService;
+    private final PurposeQueryService purposeService;
+    private final PurposeCommandService purposeCommandService;
 
     @Operation(summary = "Get Purpose By Id")
     @GetMapping(value = "get/{id}")
@@ -34,5 +38,11 @@ public class PurposeController {
         //TODO: for compile
         UUID userId = UUID.randomUUID();
         return purposeService.getByRelativeId(userId, offset, limit);
+    }
+
+    @Operation(summary = "Create Purpose")
+    @PostMapping
+    public void create(@RequestBody final PurposeDTO dto) {
+        purposeCommandService.create(dto, EventType.PURPOSE_CREATE);
     }
 }

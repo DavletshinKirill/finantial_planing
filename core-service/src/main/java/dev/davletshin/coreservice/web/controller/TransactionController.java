@@ -1,6 +1,9 @@
 package dev.davletshin.coreservice.web.controller;
 
-import dev.davletshin.coreservice.service.impl.TransactionService;
+import dev.davletshin.coreservice.domain.event.EventType;
+import dev.davletshin.coreservice.service.commands.TransactionCommandService;
+import dev.davletshin.coreservice.service.query.impl.TransactionQueryService;
+import dev.davletshin.coreservice.web.dto.PurposeDTO;
 import dev.davletshin.coreservice.web.dto.TransactionDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -15,7 +18,8 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Tag(name = "Transaction Controller", description = "Transaction API")
 public class TransactionController {
-    private final TransactionService transactionService;
+    private final TransactionQueryService transactionService;
+    private final TransactionCommandService transactionCommandService;
 
     @Operation(summary = "Get Transaction By Id")
     @GetMapping(value = "get/{id}")
@@ -31,5 +35,11 @@ public class TransactionController {
             @RequestParam(defaultValue = "5") int limit
     ) {
         return transactionService.getByRelativeId(purposeUUID, offset, limit);
+    }
+
+    @Operation(summary = "Create Transaction")
+    @PostMapping
+    public void create(@RequestBody final TransactionDTO dto) {
+        transactionCommandService.create(dto, EventType.TRANSACTION_CREATE);
     }
 }

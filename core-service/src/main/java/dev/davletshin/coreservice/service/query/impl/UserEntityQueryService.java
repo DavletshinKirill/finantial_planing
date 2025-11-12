@@ -1,9 +1,9 @@
-package dev.davletshin.coreservice.service.impl;
+package dev.davletshin.coreservice.service.query.impl;
 
 import dev.davletshin.coreservice.domain.exception.ResourceNotFoundException;
 import dev.davletshin.coreservice.domain.model.UserEntity;
 import dev.davletshin.coreservice.repository.UserEntityRepository;
-import dev.davletshin.coreservice.service.BaseService;
+import dev.davletshin.coreservice.service.query.BaseService;
 import dev.davletshin.coreservice.web.dto.UserEntityDTO;
 import dev.davletshin.coreservice.web.mappers.UserEntityMapper;
 import lombok.RequiredArgsConstructor;
@@ -14,7 +14,7 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-public class UserEntityService implements BaseService<UserEntityDTO> {
+public class UserEntityQueryService implements BaseService<UserEntityDTO> {
 
     private final UserEntityRepository userEntityRepository;
     private final UserEntityMapper userEntityMapper;

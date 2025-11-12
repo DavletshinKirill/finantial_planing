@@ -15,7 +15,7 @@ import java.util.UUID;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class Category {
+public class Category implements DatabaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

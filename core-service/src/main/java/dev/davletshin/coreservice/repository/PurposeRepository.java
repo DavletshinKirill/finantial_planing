@@ -8,6 +8,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.UUID;
 
+@Repository
 public interface PurposeRepository extends JpaRepository<Purpose, UUID> {
     Page<Purpose> findByUserId(UUID userId, Pageable pageable);
 }

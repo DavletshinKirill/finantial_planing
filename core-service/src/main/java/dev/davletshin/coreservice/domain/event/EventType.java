@@ -1,0 +1,18 @@
+package dev.davletshin.coreservice.domain.event;
+
+public enum EventType {
+
+    ACCOUNT_CREATE,
+    PURPOSE_CREATE,
+    TRANSACTION_CREATE,
+    CATEGORY_CREATE,
+
+    ACCOUNT_UPDATE,
+    PURPOSE_UPDATE,
+    TRANSACTION_UPDATE,
+    CATEGORY_UPDATE,
+
+    ACCOUNT_DELETE,
+    PURPOSE_DELETE,
+    CATEGORY_DELETE,
+}

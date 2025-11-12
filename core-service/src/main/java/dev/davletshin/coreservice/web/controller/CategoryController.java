@@ -1,7 +1,10 @@
 package dev.davletshin.coreservice.web.controller;
 
-import dev.davletshin.coreservice.service.impl.CategoryService;
+import dev.davletshin.coreservice.domain.event.EventType;
+import dev.davletshin.coreservice.service.commands.CategoryCommandService;
+import dev.davletshin.coreservice.service.query.impl.CategoryQueryService;
 import dev.davletshin.coreservice.web.dto.CategoryDTO;
+import dev.davletshin.coreservice.web.dto.TransactionDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -15,7 +18,9 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Tag(name = "Category Controller", description = "Category API")
 public class CategoryController {
-    private final CategoryService categoryService;
+
+    private final CategoryQueryService categoryService;
+    private final CategoryCommandService categoryCommandService;
 
     @Operation(summary = "Get Category By Id")
     @GetMapping(value = "get/{id}")
@@ -29,6 +34,12 @@ public class CategoryController {
             @RequestParam(defaultValue = "0") int offset,
             @RequestParam(defaultValue = "5") int limit
     ) {
-        return categoryService.getCategoryList(offset, limit);
+        return categoryService.getDtoLIst(offset, limit);
+    }
+
+    @Operation(summary = "Create Category")
+    @PostMapping
+    public void create(@RequestBody final CategoryDTO dto) {
+        categoryCommandService.create(dto, EventType.CATEGORY_CREATE);
     }
 }

@@ -17,7 +17,7 @@ import java.util.UUID;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class Transaction {
+public class Transaction implements DatabaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -32,7 +32,7 @@ public class Transaction {
 
     @Column(name = "transaction_type")
     @Enumerated(EnumType.STRING)
-    private TransactionType categoryType;
+    private TransactionType transactionType;
 
     @Column
     private String description;

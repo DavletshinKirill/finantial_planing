@@ -1,10 +1,10 @@
-package dev.davletshin.coreservice.service.impl;
+package dev.davletshin.coreservice.service.query.impl;
 
 import dev.davletshin.coreservice.domain.exception.ResourceNotFoundException;
 import dev.davletshin.coreservice.domain.model.Transaction;
 import dev.davletshin.coreservice.repository.TransactionRepository;
-import dev.davletshin.coreservice.service.BaseService;
-import dev.davletshin.coreservice.service.GetListPageable;
+import dev.davletshin.coreservice.service.query.GetListPageable;
+import dev.davletshin.coreservice.service.query.BaseService;
 import dev.davletshin.coreservice.web.dto.TransactionDTO;
 import dev.davletshin.coreservice.web.mappers.TransactionMapper;
 import lombok.RequiredArgsConstructor;
@@ -21,7 +21,7 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-public class TransactionService implements BaseService<TransactionDTO>, GetListPageable<TransactionDTO> {
+public class TransactionQueryService implements BaseService<TransactionDTO>, GetListPageable<TransactionDTO> {
 
     private final TransactionRepository transactionRepository;
     private final TransactionMapper transactionMapper;

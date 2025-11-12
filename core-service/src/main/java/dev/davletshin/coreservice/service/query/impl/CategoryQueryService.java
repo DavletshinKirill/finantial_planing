@@ -1,9 +1,10 @@
-package dev.davletshin.coreservice.service.impl;
+package dev.davletshin.coreservice.service.query.impl;
 
 import dev.davletshin.coreservice.domain.exception.ResourceNotFoundException;
 import dev.davletshin.coreservice.domain.model.Category;
 import dev.davletshin.coreservice.repository.CategoryRepository;
-import dev.davletshin.coreservice.service.BaseService;
+import dev.davletshin.coreservice.service.query.BaseService;
+import dev.davletshin.coreservice.service.query.GetListPage;
 import dev.davletshin.coreservice.web.dto.CategoryDTO;
 import dev.davletshin.coreservice.web.mappers.CategoryMapper;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +21,7 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-public class CategoryService implements BaseService<CategoryDTO> {
+public class CategoryQueryService implements BaseService<CategoryDTO>, GetListPage<CategoryDTO> {
 
     private final CategoryRepository categoryRepository;
     private final CategoryMapper categoryMapper;
@@ -32,11 +33,11 @@ public class CategoryService implements BaseService<CategoryDTO> {
         return categoryMapper.toDTO(category);
     }
 
+    @Override
     @Transactional(readOnly = true)
-    public List<CategoryDTO> getCategoryList(int offset, int limit) {
-        //Pageable pageable = PageRequest.of(offset, limit);
-        //Page<Category> categories = categoryRepository.findAll(pageable);
-        //return categories.hasContent() ? new ArrayList<>(categoryMapper.toDTO(categories.getContent())) : Collections.emptyList();
-        return List.of();
+    public List<CategoryDTO> getDtoLIst(int offset, int limit) {
+        Pageable pageable = PageRequest.of(offset, limit);
+        Page<Category> categories = categoryRepository.findAll(pageable);
+        return categories.hasContent() ? new ArrayList<>(categoryMapper.toDto(categories.getContent())) : Collections.emptyList();
     }
 }
