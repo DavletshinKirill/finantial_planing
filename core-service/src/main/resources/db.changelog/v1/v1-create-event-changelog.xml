@@ -5,25 +5,26 @@
 
     <property name="db.username" value="${POSTGRES_USERNAME}"/>
 
-    <changeSet id="v1-1" author="db.username">
+    <changeSet id="v1-2" author="db.username">
         <preConditions onFail="MARK_RAN">
             <not>
                 <tableExists tableName="events"/>
             </not>
         </preConditions>
         <createTable tableName="events">
-            <column name="event_id_uuid" type="bigint">
-                <constraints primaryKey="true" nullable="false" primaryKeyName="pk_event"/>
+            <column autoIncrement="true" name="event_id_uuid" type="bigint">
+                <constraints primaryKey="true" nullable="false" primaryKeyName="pk_events"/>
             </column>
-            <column name="event_type" type="VARCHAR(255)">
-                <constraints
-                        checkConstraint="CHECK (event_type IN
-                        ('ACCOUNT_CREATE', 'PURPOSE_CREATE', 'TRANSACTION_CREATE', 'CATEGORY_CREATE',
-                         'ACCOUNT_UPDATE', 'PURPOSE_UPDATE', 'TRANSACTION_UPDATE', 'CATEGORY_UPDATE',
-                         'ACCOUNT_DELETE', 'PURPOSE_DELETE', 'CATEGORY_DELETE'))"/>
+            <column name="event_type" type="varchar(255)">
+                <constraints nullable="false"/>
             </column>
-            <column name="timestamp" type="timestamp(6)"/>
-            <column name="payload" type="JSONB"/>
+            <column name="dtype" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="timestamp" type="timestamp" defaultValue="now()">
+                <constraints nullable="false"/>
+            </column>
+            <column name="payload" type="jsonb" />
         </createTable>
     </changeSet>
 </databaseChangeLog>

@@ -1,7 +1,6 @@
 package dev.davletshin.coreservice.domain.event;
 
 import dev.davletshin.coreservice.domain.model.DatabaseEntity;
-import dev.davletshin.coreservice.domain.model.UserEntity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
